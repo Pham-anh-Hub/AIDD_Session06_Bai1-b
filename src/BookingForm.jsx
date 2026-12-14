@@ -1,10 +1,16 @@
 import {useEffect, useState} from 'react';
+import DateField from './DateField.jsx';
 
-const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
-
-export default function BookingForm() {
+export default function BookingForm({initialRoomId, initialDate}) {
   const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState({
+    roomId: String(initialRoomId ?? 1),
+    owner: 'Nam',
+    title: '',
+    date: initialDate ?? '2026-12-16',
+    startTime: '09:00',
+    endTime: '10:00',
+  });
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -24,10 +30,10 @@ export default function BookingForm() {
     <form onSubmit={submit}>
       <label>Phòng <select {...field('roomId')}>{rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}</select></label>
       <label>Nội dung <input {...field('title')} /></label>
-      <label>Ngày <input type="date" {...field('date')} /></label>
+      <label>Ngày <DateField value={form.date} onChange={(date) => setForm({...form, date})} /></label>
       <label>Từ <input type="time" {...field('startTime')} /></label>
       <label>Đến <input type="time" {...field('endTime')} /></label>
-      <button>Đặt phòng</button>
+      <button className="primary">Đặt phòng</button>
       <p>{message}</p>
     </form>
   );
